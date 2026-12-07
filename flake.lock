@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792316568,
-        "narHash": "sha256-vVibkD/Fa9ClF5E2mqgnDlAa6DL88VjTz5GdIxVP43M=",
+        "lastModified": 1796559327,
+        "narHash": "sha256-T30CGOk814LWb/h0Vmy8A/RoggNslMFJeYv797dGrWE=",
         "owner": "SpreadZhao",
         "repo": "NAW",
-        "rev": "7a17d3f8084a7897fdfb1920233b31969dcf595d",
+        "rev": "fd187bdd706b028b5afba7cc8ac830888f48e2c4",
         "type": "github"
       },
       "original": {

@@ -284,4 +284,4 @@ programs.uaoi = {
 };
 ```
 
-Store development instructions in `flake.nix`; NAW generates `AGENTS.md`.
+Edit the workspace instructions in `flake.nix`. NAW generates `AGENTS.md` and `CLAUDE.md`.
