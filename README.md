@@ -284,4 +284,5 @@ programs.uaoi = {
 };
 ```
 
-Edit the workspace instructions in `flake.nix`. NAW generates `AGENTS.md` and `CLAUDE.md`.
+Edit the shared instructions in `flake.nix`. On shell entry, NAW links
+`AGENTS.md` and `CLAUDE.md` to the same file.

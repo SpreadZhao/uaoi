@@ -21,32 +21,28 @@
         "aarch64-linux"
       ];
       each = nixpkgs.lib.genAttrs systems;
+      instructions = builtins.toFile "instructions.md" ''
+        # uaoi development
+        uaoi is a Rust agent wrapper with an instance-owned broker, shared native runtimes, IM and agent adapters.
+        Each interactive uaoi invocation is one instance. An agent runs while it has instances; the broker exits after the last instance.
+        Keep platform identifiers and native agent protocols in their adapters.
+        Projects configure exact creation directories and groups; agents own Bots and shared native runtimes.
+        Route existing sessions by explicit topic bindings, never by cwd changes or background discovery.
+        First binding follows a new live message from a never-bound session in a configured project; opening history alone does not bind.
+        Telegram commands stay within the current project group; /new uses its configured directory.
+        All project group members may control sessions; do not add user allowlists.
+        Keep documentation, comments and CLI help in English.
+        Edit the shared instructions for AGENTS.md and CLAUDE.md in flake.nix.
+        Never run NixOS or Home Manager switch commands.
+        Check cargo fmt, cargo clippy, cargo test and nix flake check.
+        Keep credentials, runtime state and generated NAW files out of Git.
+      '';
       workspace = naw.lib.mkWorkspace {
         inherit systems;
-        instructions = [
-          {
-            targets = [
-              "agents"
-              "claude"
-            ];
-            text = ''
-              # uaoi development
-              uaoi is a Rust agent wrapper with an instance-owned broker, shared native runtimes, IM and agent adapters.
-              Each interactive uaoi invocation is one instance. An agent runs while it has instances; the broker exits after the last instance.
-              Keep platform identifiers and native agent protocols in their adapters.
-              Projects configure exact creation directories and groups; agents own Bots and shared native runtimes.
-              Route existing sessions by explicit topic bindings, never by cwd changes or background discovery.
-              First binding follows a new live message from a never-bound session in a configured project; opening history alone does not bind.
-              Telegram commands stay within the current project group; /new uses its configured directory.
-              All project group members may control sessions; do not add user allowlists.
-              Keep documentation, comments and CLI help in English.
-              Edit the workspace instructions in flake.nix. NAW generates AGENTS.md and CLAUDE.md.
-              Never run NixOS or Home Manager switch commands.
-              Check cargo fmt, cargo clippy, cargo test and nix flake check.
-              Keep credentials, runtime state and generated NAW files out of Git.
-            '';
-          }
-        ];
+        links = {
+          "AGENTS.md" = instructions;
+          "CLAUDE.md" = instructions;
+        };
         packages =
           pkgs: with pkgs; [
             cargo
